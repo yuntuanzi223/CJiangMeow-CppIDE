@@ -19,7 +19,7 @@ class CompanionServer {
     this.nextClientId = 1;
     this.heartbeatTimer = null;
     this.state = {
-      version: '1.7.8',
+      version: '1.8.0',
       fileName: 'hello.cpp',
       code: '',
       cursorLine: 1,
@@ -197,7 +197,7 @@ class CompanionServer {
       const body = JSON.stringify({
         ok: true,
         app: 'CJiangCppIDE',
-        version: '1.7.8',
+        version: '1.8.0',
         hostName: net.hostName,
         port: this.port,
         tailscaleIp: net.tailscaleIp,

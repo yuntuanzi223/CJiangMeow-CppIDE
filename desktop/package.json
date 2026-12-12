@@ -1,7 +1,7 @@
 {
   "name": "cjiang-cpp-ide",
   "productName": "C酱酱 喵次元",
-  "version": "1.7.8",
+  "version": "1.8.0",
   "description": "C酱酱 喵次元 C/C++ IDE Desktop Edition (自带编译器 + 动态逐行追踪 + AI 助手)",
   "main": "main.js",
   "scripts": {
