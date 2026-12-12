@@ -1,0 +1,43 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.mobilecpp'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.mobilecpp"
+        minSdk 24
+        // Keep targetSdk 28 so clang++ and compiled executables in app filesDir can execute on Android 10+ (W^X)
+        targetSdk 28
+        versionCode 16
+        versionName "1.8.0"
+    }
+
+    buildTypes {
+        debug {
+            debuggable true
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    androidResources {
+        noCompress 'zip'
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging false
+        }
+    }
+}
+
+dependencies {
+}

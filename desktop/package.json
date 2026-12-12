@@ -1,0 +1,69 @@
+{
+  "name": "cjiang-cpp-ide",
+  "productName": "C酱酱 喵次元",
+  "version": "1.7.8",
+  "description": "C酱酱 喵次元 C/C++ IDE Desktop Edition (自带编译器 + 动态逐行追踪 + AI 助手)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "dependencies": {
+    "iconv-lite": "^0.6.3",
+    "webwallgl": "^3.2.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.4.0",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.mobilecpp.desktop",
+    "productName": "C酱酱 喵次元",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "renderer/**/*",
+      "package.json",
+      "!toolchain/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "toolchain",
+        "to": "toolchain",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "renderer/icon.ico",
+      "artifactName": "CJiangCppIDE-Setup-${version}-x64.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "C酱酱 喵次元",
+      "installerIcon": "renderer/icon.ico",
+      "uninstallerIcon": "renderer/icon.ico",
+      "installerHeaderIcon": "renderer/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "language": "2052"
+    }
+  }
+}

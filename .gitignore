@@ -1,0 +1,28 @@
+# Dependencies & Build Outputs
+node_modules/
+desktop/node_modules/
+desktop/dist/
+desktop/toolchain/
+
+# Android Build & Local SDK Config
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/toolchain.zip
+
+# Installers & Large Binaries (Publish via GitHub Releases)
+*.apk
+*.aab
+*.exe
+*.msi
+*.blockmap
+*.dmg
+*.zip
+
+# OS & Editor Junk
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

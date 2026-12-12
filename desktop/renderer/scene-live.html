@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>WebWallGL Scene Renderer</title>
+  <style>
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; background: #0d1117;
+      user-select: none; -webkit-user-select: none;
+    }
+    #wp {
+      position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden;
+    }
+    #fallback {
+      display: none; position: fixed; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 25%;
+    }
+  </style>
+  <script src="/engine/webwallgl.global.min.js"></script>
+</head>
+<body>
+  <div id="wp"></div>
+  <img id="fallback" alt="" />
+  <script>
+    (async function () {
+      const params = new URLSearchParams(location.search);
+      const src = params.get('src') || '';
+      const fallbackUrl = params.get('fallback') || '';
+      const fitParam = params.get('fit') || 'cover';
+      const validFit = (f) => (f === 'contain' || f === 'stretch') ? f : 'cover';
+
+      const showFallback = (reason) => {
+        console.warn('[WebWallGL fallback]', reason);
+        if (fallbackUrl) {
+          const fb = document.getElementById('fallback');
+          fb.src = fallbackUrl;
+          fb.style.display = 'block';
+        }
+      };
+
+      if (!window.WebWallGL || !src) {
+        showFallback('WebWallGL unavailable or empty src');
+        return;
+      }
+
+      const { createScene, httpSource } = window.WebWallGL;
+      const host = document.getElementById('wp');
+      let inst = null;
+
+      try {
+        inst = createScene(host, {
+          fit: validFit(fitParam),
+          fps: 30,
+          muted: true
+        });
+        if (inst && typeof inst.on === 'function') {
+          inst.on('error', (err) => showFallback(err));
+        }
+        await inst.load(httpSource(src));
+      } catch (e) {
+        showFallback(e);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!inst) return;
+        try {
+          if (document.hidden && typeof inst.pause === 'function') inst.pause();
+          else if (!document.hidden && typeof inst.play === 'function') inst.play();
+        } catch (_) {}
+      });
+
+      window.addEventListener('message', (e) => {
+        const d = e && e.data;
+        if (!d || typeof d !== 'object' || !inst) return;
+        try {
+          if (d.type === 'setFit' && typeof inst.setFit === 'function') {
+            inst.setFit(validFit(d.fit));
+          } else if (d.type === 'pause' && typeof inst.pause === 'function') {
+            inst.pause();
+          } else if (d.type === 'play' && typeof inst.play === 'function') {
+            inst.play();
+          }
+        } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>
